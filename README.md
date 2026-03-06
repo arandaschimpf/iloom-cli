@@ -430,6 +430,31 @@ iloom supports multiple issue tracking providers to fit your team's workflow.
 | **Linear**   | `il init` | Requires API token. Supports full read/write on Linear issues. |
 | **Jira**     | Configure in `.iloom/settings.json` | Atlassian Cloud. Requires API token. See [Jira Setup](#jira-setup) below. |
 
+### Agent Runtime Support and Extensibility
+
+iloom is built around a **CLI-first orchestration model**: it launches tools like `git`, `gh`, and `claude` as subprocesses and coordinates agents through MCP servers (`issue-management`, `recap`, and `harness`).
+
+| **AI runtime/tool** | **Current support** | **Notes** |
+|---------------------|---------------------|-----------|
+| **Claude Code CLI** | ✅ First-class | Primary runtime for workflow agents (enhancer/evaluator/analyzer/planner/implementer/swarm). |
+| **Other coding agents (non-Claude runtimes)** | ⚠️ Not first-class yet | You can still use iloom's workspace lifecycle + tracker integrations, but full agent workflow execution currently assumes Claude CLI + MCP wiring. |
+| **Artifact review providers** | ✅ Configurable | Optional artifact-review step supports provider selection (`claude`, `gemini`, `codex`) via `iloom-artifact-reviewer.providers`. |
+
+**What about VS Code extensions like Copilot or Antigravity?**
+
+- **Antigravity (and other IDEs):** Supported as launch targets (`ide.type`) so `il start` opens the loom in that editor.
+- **Copilot/other extension-native agents:** Not directly orchestrated by iloom yet. iloom can prepare isolated workspaces and keep tracker context synchronized, while in-editor agents remain managed by the extension itself.
+- **How hard is it to add deeper support?** Moderate effort. The codebase already uses provider/factory patterns (for issue trackers and VCS), so adding another first-class AI runtime is mainly an adapter task: implement runtime invocation + bridge it to existing MCP/context plumbing.
+
+**External project manager connections**
+
+- ✅ **GitHub Issues/PRs** (default)
+- ✅ **Linear**
+- ✅ **Jira Cloud**
+- ❌ **Notion** (not implemented today)
+
+Because issue management is abstracted behind `IssueTrackerFactory` + provider implementations, adding a new tracker (for example Notion-as-issues) is straightforward structurally: add a new provider class, expose it in settings schema, and wire MCP issue-management operations.
+
 ### Version Control Providers
 
 Choose which platform hosts your pull requests and code reviews.
