@@ -446,7 +446,7 @@ iloom is built around a **CLI-first orchestration model**: it launches tools lik
 - **Copilot/other extension-native agents:** Not directly orchestrated by iloom yet. iloom can prepare isolated workspaces and keep tracker context synchronized, while in-editor agents remain managed by the extension itself.
 - **How hard is it to add deeper support?** Moderate effort. The codebase already uses provider/factory patterns (for issue trackers and VCS), so adding another first-class AI runtime is mainly an adapter task: implement runtime invocation + bridge it to existing MCP/context plumbing.
 
-**External project-manager connections**
+**External project manager connections**
 
 - ✅ **GitHub Issues/PRs** (default)
 - ✅ **Linear**
